@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-502-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5020",
+  "ontologySha256": "b1b307d5df04d4e1f2bef92080f146c1ce95a9c6dfd34284e91fc4b5e6d30a0e",
+  "ontologyMetadataSha256": "d6ab12b2059c2915e50c69f0b757639e479ecf3142e1add3c0768ba77d76030b",
+  "sdkTreeSha256": "0d94e0375f336e7961fd62639aa8278bdc00e0e8634f92810d3325c11a2a1b55",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b66704ce5e561dec0afad9749dae04d0c07165da1e2444d577f301170e005a83"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "466703946cb5e8de3be2c4b354c5bd2b5b5ed73d9c6a7254cce78eaf5ea80ce1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "37f55516657e0d94ffd0d61ed566d1e9bb2dff0cf61518946928a84f68af3adc"
+    },
+    {
+      "path": "sdk/ontology/actions/conductRegulatoryAssessment.ts",
+      "sha256": "8c77f2dfa9a3dbe4d290777d0f8250467a2e465b255af25315e1b093f1a204c1"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchLadenVoyage.ts",
+      "sha256": "0849202749265a0297ca2bc2a7307ca327fb755afc7f2fc1895bf867969846c9"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeVesselShipment.ts",
+      "sha256": "4ba4c047ef0196c0c563c420d6b1cfca15ff012f6cc7083237af391909e00394"
+    },
+    {
+      "path": "sdk/ontology/actions/registerOperatorProfile.ts",
+      "sha256": "44edebf68d5a5f44f8839df75f69b9346fca1802af68994009193a252ee40ad5"
+    },
+    {
+      "path": "sdk/ontology/actions/settleCargoDischarge.ts",
+      "sha256": "069bd5141145e462b346eb7ca20b2da5731eb23b42b6441289696c1f63d93567"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "187945b452acb2093beff79407c79887d6e2ad54450b54abcdd76de1f6a39da9"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "43752a9f84a2f0cfc404da9f2159810c4275ec265958fb634fc6bf29aa416a6e"
+    },
+    {
+      "path": "sdk/ontology/objects/DischargeSettlement.ts",
+      "sha256": "1961b245b6fa547f41b1f19f38f3ae98d64f2f3eed26021ee6af7df1e99fdbe2"
+    },
+    {
+      "path": "sdk/ontology/objects/LadenVoyage.ts",
+      "sha256": "42c222afd40ee3890f42deeda4c6ed6eda31da6aa32b5ffa48546ebf637bcce3"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorProfile.ts",
+      "sha256": "270144266c774dd9579aaa9c8ea39abc4794b3575824104df48d3b498ceef054"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "dd1d68d5ef40a3fbede75f990d427b07f2fe18bed950fe6d33544fa61d4f3a7e"
+    },
+    {
+      "path": "sdk/ontology/objects/TankerVessel.ts",
+      "sha256": "cfc75cbb02a39a027747cf935bc21be601f1d9d1cee6238a5ce74ccac40f0d4f"
+    },
+    {
+      "path": "sdk/ontology/objects/VesselShipment.ts",
+      "sha256": "c10366c657ae6bcce27ccace3fea83e679c8db4fdce119cfc237da3c074f7ef7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
