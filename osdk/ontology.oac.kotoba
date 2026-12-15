@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5020
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.marinetankershipment.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5020")
+  (:iri-base "https://itonami.cloud/ns/marine-tanker-shipment#")
+
+  (class :marine-tanker-shipment/VesselShipment
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-tanker-shipment/DomainGovernedArtifact])
+    (:primary-key :marine-tanker-shipment/entityId)
+    (:required [:marine-tanker-shipment/entityId :marine-tanker-shipment/billOfLadingRef :marine-tanker-shipment/cargoType :marine-tanker-shipment/cargoVolumeCubicMeters :marine-tanker-shipment/intakeTimestamp :marine-tanker-shipment/originPort :marine-tanker-shipment/destinationPort])
+    (:invariant "Every TankerVessel must have a valid IMO number with correct check-digit and a non-expired SOLAS certification.")
+    (:meaning "governor"))
+
+  (class :marine-tanker-shipment/TankerVessel
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-tanker-shipment/DomainGovernedArtifact])
+    (:primary-key :marine-tanker-shipment/entityId)
+    (:required [:marine-tanker-shipment/entityId :marine-tanker-shipment/imoNumber :marine-tanker-shipment/vesselName :marine-tanker-shipment/deadweightTonnes :marine-tanker-shipment/inertGasSystemInstalled :marine-tanker-shipment/solasCertificationExpiry :marine-tanker-shipment/lastSurveyDate])
+    (:invariant "No laden voyage may be dispatched unless all associated regulatory assessments have a compliance score above 0.85.")
+    (:meaning "governor"))
+
+  (class :marine-tanker-shipment/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-tanker-shipment/DomainGovernedArtifact])
+    (:primary-key :marine-tanker-shipment/entityId)
+    (:required [:marine-tanker-shipment/entityId :marine-tanker-shipment/jurisdictionCode :marine-tanker-shipment/assessmentDate :marine-tanker-shipment/inertGasO2Level :marine-tanker-shipment/shipShoreCompliant :marine-tanker-shipment/complianceScore :marine-tanker-shipment/findingsCount])
+    (:invariant "A VesselShipment cannot transition to dispatched state until cargo volume does not exceed the carrying vessel's deadweight capacity.")
+    (:meaning "phase"))
+
+  (class :marine-tanker-shipment/LadenVoyage
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-tanker-shipment/DomainGovernedArtifact])
+    (:primary-key :marine-tanker-shipment/entityId)
+    (:required [:marine-tanker-shipment/entityId :marine-tanker-shipment/voyageNumber :marine-tanker-shipment/departureTimestamp :marine-tanker-shipment/estimatedArrivalTimestamp :marine-tanker-shipment/ladenDraftMeters :marine-tanker-shipment/voyageStatus :marine-tanker-shipment/fuelConsumedTonnes])
+    (:invariant "A DischargeSettlement record cannot be confirmed until the discharged volume is within 2% of the billed cargo volume.")
+    (:meaning "phase"))
+
+  (class :marine-tanker-shipment/DischargeSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-tanker-shipment/DomainGovernedArtifact])
+    (:primary-key :marine-tanker-shipment/entityId)
+    (:required [:marine-tanker-shipment/entityId :marine-tanker-shipment/dischargeTimestamp :marine-tanker-shipment/dischargedVolumeCubicMeters :marine-tanker-shipment/qualityGrade :marine-tanker-shipment/settlementAmount :marine-tanker-shipment/settlementCurrency :marine-tanker-shipment/settlementConfirmed])
+    (:invariant "Only operators with an active profile and valid license may create or modify vessel and shipment records.")
+    (:meaning "guard"))
+
+  (class :marine-tanker-shipment/OperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-tanker-shipment/DomainGovernedArtifact])
+    (:primary-key :marine-tanker-shipment/entityId)
+    (:required [:marine-tanker-shipment/entityId :marine-tanker-shipment/operatorName :marine-tanker-shipment/operatorLicenseRef :marine-tanker-shipment/fleetVesselCount :marine-tanker-shipment/registrationTimestamp :marine-tanker-shipment/activeStatus])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A community operator profile with identity, qualifications, and fleet management permissions."))
+
+  (relation :marine-tanker-shipment/vesselCarriesShipment
+    (:from :marine-tanker-shipment/TankerVessel)
+    (:to :marine-tanker-shipment/VesselShipment)
+    (:foreign-key :marine-tanker-shipment/entityId))
+
+  (relation :marine-tanker-shipment/shipmentAssessedBy
+    (:from :marine-tanker-shipment/VesselShipment)
+    (:to :marine-tanker-shipment/RegulatoryAssessment)
+    (:foreign-key :marine-tanker-shipment/entityId))
+
+  (relation :marine-tanker-shipment/shipmentDispatchedAs
+    (:from :marine-tanker-shipment/VesselShipment)
+    (:to :marine-tanker-shipment/LadenVoyage)
+    (:foreign-key :marine-tanker-shipment/entityId))
+
+  (relation :marine-tanker-shipment/voyageSettledBy
+    (:from :marine-tanker-shipment/LadenVoyage)
+    (:to :marine-tanker-shipment/DischargeSettlement)
+    (:foreign-key :marine-tanker-shipment/entityId))
+
+  (relation :marine-tanker-shipment/operatorManagesVessel
+    (:from :marine-tanker-shipment/OperatorProfile)
+    (:to :marine-tanker-shipment/TankerVessel)
+    (:foreign-key :marine-tanker-shipment/entityId))
+
+  (action :marine-tanker-shipment/intake-vessel-shipment
+    (:target :marine-tanker-shipment/VesselShipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new vessel shipment record from bill-of-lading data, validating cargo type and volume against vessel capacity."))
+
+  (action :marine-tanker-shipment/conduct-regulatory-assessment
+    (:target :marine-tanker-shipment/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a per-jurisdiction marine-cargo safety assessment including IMO check-digit validation and SOLAS inert-gas O2 range checks."))
+
+  (action :marine-tanker-shipment/dispatch-laden-voyage
+    (:target :marine-tanker-shipment/LadenVoyage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatch a laden voyage for a shipment that has passed regulatory assessment, recording departure and estimated arrival."))
+
+  (action :marine-tanker-shipment/settle-cargo-discharge
+    (:target :marine-tanker-shipment/DischargeSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record cargo discharge quantities, quality metrics, and initiate financial settlement for a completed voyage."))
+
+  (action :marine-tanker-shipment/register-operator-profile
+    (:target :marine-tanker-shipment/OperatorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new community operator with identity verification and fleet management permissions."))
+
+)
