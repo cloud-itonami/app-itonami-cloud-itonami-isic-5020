@@ -8,38 +8,38 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace settleCargoDischarge {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    dischargedVolumeCubicMeters: {
-      displayName: 'DischargedVolumeCubicMeters';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
-      type: 'double';
-    };
-    dischargeTimestamp: {
-      displayName: 'DischargeTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,28 +53,34 @@ export namespace settleCargoDischarge {
       nullable: false;
       type: 'string';
     };
-    qualityGrade: {
-      displayName: 'QualityGrade';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    settlementAmount: {
-      displayName: 'SettlementAmount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    settlementConfirmed: {
-      displayName: 'SettlementConfirmed';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    settlementCurrency: {
-      displayName: 'SettlementCurrency';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +98,32 @@ export namespace settleCargoDischarge {
   };
 
   /**
-   * Record cargo discharge quantities, quality metrics, and initiate financial settlement for a completed voyage.
+   * Record a verified crosswalk edge from ISIC-5020.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dischargedVolumeCubicMeters: ActionParam.PrimitiveType<'double'>;
-
-    readonly dischargeTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly qualityGrade: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly settlementAmount?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly settlementConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly settlementCurrency?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace settleCargoDischarge {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record cargo discharge quantities, quality metrics, and initiate financial settlement for a completed voyage.
+     * Record a verified crosswalk edge from ISIC-5020.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: settleCargoDischarge.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<settleCargoDischarge.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Record cargo discharge quantities, quality metrics, and initiate financial settlement for a completed voyage.
+ * Record a verified crosswalk edge from ISIC-5020.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} dischargedVolumeCubicMeters
- * @param {ActionParam.PrimitiveType<"timestamp">} dischargeTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} qualityGrade
- * @param {ActionParam.PrimitiveType<"double">} [settlementAmount]
- * @param {ActionParam.PrimitiveType<"boolean">} [settlementConfirmed]
- * @param {ActionParam.PrimitiveType<"string">} [settlementCurrency]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface settleCargoDischarge extends ActionDefinition<settleCargoDischarge.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'settleCargoDischarge';
-    description: 'Record cargo discharge quantities, quality metrics, and initiate financial settlement for a completed voyage.';
-    displayName: 'Settle Cargo Discharge';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-5020.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      DischargeSettlement: {
+      Isic5020CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: settleCargoDischarge.ParamsDefinition;
-    rid: 'ri.action.settle-cargo-discharge';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'settle-cargo-discharge';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: settleCargoDischarge.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'settleCargoDischarge';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'settle-cargo-discharge';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const settleCargoDischarge: settleCargoDischarge = {
-  apiName: 'settleCargoDischarge',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'settle-cargo-discharge',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
