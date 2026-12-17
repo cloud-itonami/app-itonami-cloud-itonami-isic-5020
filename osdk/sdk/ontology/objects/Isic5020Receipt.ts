@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VesselShipment } from './VesselShipment.js';
-import type { OperatorProfile } from './OperatorProfile.js';
+import type { Isic5020SchemeEntry } from './Isic5020SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TankerVessel {
+export namespace Isic5020Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deadweightTonnes'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'imoNumber'
-    | 'inertGasSystemInstalled'
-    | 'lastSurveyDate'
-    | 'solasCertificationExpiry'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vesselName';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly carriedShipments: VesselShipment.ObjectSet;
-    readonly managingOperator: $SingleLinkAccessor<OperatorProfile>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5020SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,21 +52,9 @@ export namespace TankerVessel {
     /**
      *   property status: active
      *
-     *   display name: 'DeadweightTonnes'
-     */
-    readonly deadweightTonnes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,27 +70,39 @@ export namespace TankerVessel {
     /**
      *   property status: active
      *
-     *   display name: 'ImoNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly imoNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InertGasSystemInstalled'
+     *   display name: 'ReceiptId'
      */
-    readonly inertGasSystemInstalled: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LastSurveyDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastSurveyDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SolasCertificationExpiry'
+     *   display name: 'RootCid'
      */
-    readonly solasCertificationExpiry: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,41 +118,41 @@ export namespace TankerVessel {
     /**
      *   property status: active
      *
-     *   display name: 'VesselName'
+     *   display name: 'VerifiedAt'
      */
-    readonly vesselName: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TankerVessel, TankerVessel.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5020Receipt, Isic5020Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TankerVessel.Props = keyof TankerVessel.Props,
-  > = $Osdk.Instance<TankerVessel, OPTIONS, K>;
+    K extends keyof Isic5020Receipt.Props = keyof Isic5020Receipt.Props,
+  > = $Osdk.Instance<Isic5020Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TankerVessel.Props = keyof TankerVessel.Props,
+    K extends keyof Isic5020Receipt.Props = keyof Isic5020Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TankerVessel extends $ObjectTypeDefinition {
+export interface Isic5020Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TankerVessel';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5020Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TankerVessel.ObjectSet;
-    props: TankerVessel.Props;
-    linksType: TankerVessel.Links;
-    strictProps: TankerVessel.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TankerVessel';
-    description: 'A marine tanker vessel registered in the fleet, with IMO number, capacity, and regulatory certification status.';
-    displayName: 'Tanker Vessel';
+    objectSet: Isic5020Receipt.ObjectSet;
+    props: Isic5020Receipt.Props;
+    linksType: Isic5020Receipt.Links;
+    strictProps: Isic5020Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic5020Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-5020.';
+    displayName: 'ISIC-5020 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface TankerVessel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      carriedShipments: $ObjectMetadata.Link<VesselShipment, true>;
-      managingOperator: $ObjectMetadata.Link<OperatorProfile, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic5020SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +187,9 @@ export interface TankerVessel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeadweightTonnes'
-       */
-      deadweightTonnes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,27 +205,39 @@ export interface TankerVessel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ImoNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      imoNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InertGasSystemInstalled'
+       *   display name: 'ReceiptId'
        */
-      inertGasSystemInstalled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSurveyDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastSurveyDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SolasCertificationExpiry'
+       *   display name: 'RootCid'
        */
-      solasCertificationExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,25 +253,25 @@ export interface TankerVessel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VesselName'
+       *   display name: 'VerifiedAt'
        */
-      vesselName: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TankerVessel';
+    rid: 'ri.Isic5020Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TankerVessel = {
+export const Isic5020Receipt = {
   type: 'object',
-  apiName: 'TankerVessel',
+  apiName: 'Isic5020Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TankerVessel',
+    rid: 'ri.Isic5020Receipt',
   },
-} satisfies TankerVessel & { internalDoNotUseMetadata: { rid: string } } as TankerVessel;
+} satisfies Isic5020Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic5020Receipt;
